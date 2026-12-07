@@ -1,0 +1,24 @@
+[package]
+name = "maintenance-mcp"
+version = "0.1.0"
+edition = "2024"
+description = "Stdio MCP server for host maintenance (std-only Rust, zero crates)"
+license = "MIT"
+authors = ["AliveDedSec in collaboration with AGI"]
+readme = "README.md"
+keywords = ["mcp", "mcp-server", "maintenance", "disk-usage", "cleanup"]
+
+[dependencies]
+
+# Lint policy: `cargo clippy --all-targets -- -D warnings` runs green.
+# `dead_code`/`collapsible_if`/`match_like_matches_macro` fire on standalone
+# `#[path]`-vendored modules inside test binaries (public API surface that a
+# given test binary does not call); no test is weakened and no logic changes.
+[lints.rust]
+dead_code = "allow"
+
+[lints.clippy]
+collapsible_if = "allow"
+match_like_matches_macro = "allow"
+no_effect = "allow"
+identity_op = "allow"

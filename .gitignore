@@ -1,0 +1,9 @@
+target/
+state/
+*.db
+*.db-wal
+*.db-shm
+
+# Local operational binary; build with `cargo build --release`.
+/bin/
+/dist/
