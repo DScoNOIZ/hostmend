@@ -2158,7 +2158,7 @@ mod tests {
 
         let note = hidden.join("note.txt").to_string_lossy().into_owned();
         // allow_hidden=false: dot-directory component blocked
-        let res = cleanup_plan_full(state.path(), &[note.clone()], "t", false).unwrap();
+        let res = cleanup_plan_full(state.path(), std::slice::from_ref(&note), "t", false).unwrap();
         assert!(res.get("items").unwrap().as_array().unwrap().is_empty());
         assert!(!res.get("blocked").unwrap().as_array().unwrap().is_empty());
         // allow_hidden=true: dot-directory component allowed
